@@ -3,6 +3,13 @@ extends Node
 const MAX_JOYS: int = 4
 const MAX_PLAYERS: int = 4
 
+const PLAYER_COLORS: Array[Color] = [
+	Color("#D92B2B"),
+	Color("#1E60D5"),
+	Color("#F2B705"),
+	Color("#7B3FE4")
+]
+
 var points: Array[int] = []
 var round_ranking: Array[InputMode] = []
 

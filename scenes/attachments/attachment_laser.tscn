@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://fdje4wq2vkba"]
 
 [ext_resource type="Script" uid="uid://cgfir8y3tnbfp" path="res://scripts/attachment_laser.gd" id="1_cxt45"]
-[ext_resource type="Texture2D" uid="uid://3e4hb38w6byq" path="res://graphics/square.png" id="2_wwxao"]
+[ext_resource type="Texture2D" uid="uid://c41scdqo6u0v0" path="res://graphics/attachments.png" id="2_cejog"]
+[ext_resource type="PackedScene" uid="uid://baj6qpgf7jwf" path="res://scenes/outline_sprite.tscn" id="3_cejog"]
 
 [node name="AttachmentLaser" type="Node2D" unique_id=755203987]
 script = ExtResource("1_cxt45")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=463538400]
-self_modulate = Color(0.29000002, 0.7278333, 1, 1)
-scale = Vector2(8, 8)
-texture = ExtResource("2_wwxao")
+texture = ExtResource("2_cejog")
+hframes = 4
+frame = 1
+
+[node name="OutlineSprite" parent="." unique_id=870708855 node_paths=PackedStringArray("ref_sprite") instance=ExtResource("3_cejog")]
+ref_sprite = NodePath("../Sprite2D")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1734513297]
 target_position = Vector2(0, 400)

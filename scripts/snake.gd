@@ -34,6 +34,11 @@ var ai: AI
 
 signal death
 
+var textures: Dictionary[StringName, Texture2D] = {
+	"segment": preload("res://graphics/snake_segment.png"),
+	"segment_outline": preload("res://graphics/snake_segment_outline.png")
+}
+
 func _ready() -> void:
 	#input_mode = Global.player_input_modes[id]
 	
@@ -97,11 +102,24 @@ func setup() -> void:
 		attachment.snake = self
 		attachment.placement = (item.handle % 2 + 1) * 20
 		attachment.is_left_side = item.handle < 2
+		
+		if item.id == 1:
+			call_deferred("saw_attachment_init", attachment)
+		else:
+			attachment.get_node("OutlineSprite").set_color(Global.PLAYER_COLORS[player_id])
+		
 		attachment_root.add_child(attachment)
+
+func saw_attachment_init(attachment: AttachmentSaw) -> void:
+	for segment in attachment.segments:
+		segment.get_node("OutlineSprite").set_color(Global.PLAYER_COLORS[player_id])
 
 func _draw() -> void:
 	for pos in segment_pos:
-		draw_circle(pos - global_position, 6, Color.LAWN_GREEN)
+		draw_texture(textures.segment_outline, pos - global_position - Vector2(7, 7), Global.PLAYER_COLORS[player_id])
+	
+	for pos in segment_pos:
+		draw_texture(textures.segment, pos - global_position - Vector2(6, 6))
 
 func _physics_process(delta: float) -> void:
 	if input_mode == Global.InputMode.KEYS:

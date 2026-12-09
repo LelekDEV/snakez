@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://baj6qpgf7jwf"]
+
+[ext_resource type="Script" uid="uid://iwjo7a4t0vea" path="res://scripts/outline_sprite.gd" id="1_56bo7"]
+[ext_resource type="Shader" uid="uid://mtxkotn7w5c2" path="res://shaders/outline_.gdshader" id="1_agyw5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wn4rk"]
+shader = ExtResource("1_agyw5")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/is_visible = true
+shader_parameter/thickness = 1.0
+
+[node name="OutlineSprite" type="Sprite2D" unique_id=870708855]
+process_physics_priority = -1
+z_index = -1
+material = SubResource("ShaderMaterial_wn4rk")
+script = ExtResource("1_56bo7")
