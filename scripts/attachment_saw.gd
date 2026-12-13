@@ -49,7 +49,7 @@ func _on_hurt_area_area_entered(area: Area2D) -> void:
 	enemy_snake.take_damage(3)
 	immunity_timers[enemy_snake.id].start()
 
-func on_immunity_timer_timeout(id: int) -> void:
+func on_immunity_timer_timeout(_id: int) -> void:
 	for area in hurt_area.get_overlapping_areas():
 		if not area.get_parent() is Snake:
 			continue
