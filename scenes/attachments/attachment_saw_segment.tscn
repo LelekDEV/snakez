@@ -12,7 +12,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1262899013]
 texture = ExtResource("1_j5h6v")
 hframes = 4
-frame = 2
+frame = 1
 
 [node name="OutlineSprite" parent="." unique_id=870708855 node_paths=PackedStringArray("ref_sprite") instance=ExtResource("2_i42mk")]
 ref_sprite = NodePath("../Sprite2D")

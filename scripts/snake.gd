@@ -35,9 +35,10 @@ var ai: AI
 signal death
 
 var textures: Dictionary[StringName, Texture2D] = {
-	"segment": preload("res://graphics/snake_segment.png"),
-	"segment_outline": preload("res://graphics/snake_segment_outline.png")
+	"eyes": preload("res://graphics/snake_eyes.png")
 }
+
+var tongue_anim: Array[float] = [0, 0]
 
 func _ready() -> void:
 	#input_mode = Global.player_input_modes[id]
@@ -114,12 +115,58 @@ func saw_attachment_init(attachment: AttachmentSaw) -> void:
 	for segment in attachment.segments:
 		segment.get_node("OutlineSprite").set_color(Global.PLAYER_COLORS[player_id])
 
-func _draw() -> void:
-	for pos in segment_pos:
-		draw_texture(textures.segment_outline, pos - global_position - Vector2(7, 7), Global.PLAYER_COLORS[player_id])
+func get_circle_radius(i: int):
+	var t := float(i) / float(max(length - 1, 1))
 	
+	const SEG_A: float = 0.1
+	const SEG_B: float = 0.3
+	const SEG_C: float = 0.6
+	
+	var thickness: float
+	if t < SEG_A:
+		thickness = lerpf(1.0, 0.6, t / SEG_A)
+	elif t < SEG_B:
+		thickness = lerpf(0.8, 1.0, (t - SEG_A) / SEG_B)
+	else:
+		thickness = lerpf(1.0, 0.0, (t - SEG_A - SEG_B) / SEG_C)
+	
+	return clampi(roundi(lerpf(1.0, 6.0, thickness)), 1, 6)
+
+func _draw() -> void:
+	var tounge_start := Vector2(6, 0).rotated(dir_angle)
+	
+	var tounge_point_a := Vector2(8, 0).rotated(
+		dir_angle + sin(tongue_anim[0]) * PI / 12
+	)
+	var tounge_point_b := Vector2(4, 0).rotated(
+		dir_angle + sin(tongue_anim[1]) * PI / 4
+	) + tounge_point_a
+	
+	for offset in [Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0), Vector2(0, -1)]:
+		draw_set_transform(offset)
+		draw_line(tounge_start, tounge_point_a, Global.PLAYER_COLORS[player_id], 2)
+		draw_line(tounge_point_a, tounge_point_b, Global.PLAYER_COLORS[player_id], 1)
+	
+	draw_set_transform(Vector2.ZERO)
+	
+	var i: int = 0
 	for pos in segment_pos:
-		draw_texture(textures.segment, pos - global_position - Vector2(6, 6))
+		var radius: int = get_circle_radius(i)
+		draw_texture(Global.circle_outline_textures[radius], pos - global_position - Vector2(radius + 1, radius + 1), Global.PLAYER_COLORS[player_id])
+		i += 1
+	
+	draw_line(tounge_start, tounge_point_a, Color.ORANGE_RED, 2)
+	draw_line(tounge_point_a, tounge_point_b, Color.ORANGE_RED, 1)
+	
+	i = 0
+	for pos in segment_pos:
+		var radius: int = get_circle_radius(i)
+		draw_texture(Global.circle_textures[radius], pos - global_position - Vector2(radius, radius))
+		i += 1
+	
+	draw_set_transform(Vector2.ZERO, dir_angle + PI / 2)
+	draw_texture(textures.eyes, -Vector2(6, 6))
+	draw_set_transform(Vector2.ZERO, 0)
 
 func _physics_process(delta: float) -> void:
 	if input_mode == Global.InputMode.KEYS:
@@ -167,6 +214,9 @@ func _physics_process(delta: float) -> void:
 	for pos in segment_pos:
 		collision_segments[i].global_position = pos
 		i += 1
+	
+	tongue_anim[0] = fmod(tongue_anim[0] + 10 * delta, TAU)
+	tongue_anim[1] = fmod(tongue_anim[1] + 30 * delta, TAU)
 	
 	queue_redraw()
 

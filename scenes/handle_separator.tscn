@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dcvqushlcydo1"]
+
+[ext_resource type="Script" uid="uid://bl6os6ydfmrkp" path="res://scripts/handle_separator.gd" id="1_23vkk"]
+
+[node name="HandleSeparator" type="Control" unique_id=1577707726]
+custom_minimum_size = Vector2(600, 5)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_23vkk")

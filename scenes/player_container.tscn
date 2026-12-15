@@ -3,14 +3,17 @@
 [ext_resource type="Script" uid="uid://b0lnvl8qh21fm" path="res://scripts/player_container.gd" id="1_gv8qy"]
 [ext_resource type="Texture2D" uid="uid://chdfp3u1hk2cp" path="res://graphics/snake.png" id="2_ldo80"]
 [ext_resource type="PackedScene" uid="uid://cwwcpia4gbicv" path="res://scenes/handle.tscn" id="3_a36gw"]
+[ext_resource type="Texture2D" uid="uid://38064r1omosm" path="res://graphics/energy.png" id="4_27vi1"]
+[ext_resource type="Script" uid="uid://csthgn1l738o6" path="res://scripts/energy_icon.gd" id="4_vj58e"]
+[ext_resource type="PackedScene" uid="uid://dcvqushlcydo1" path="res://scenes/handle_separator.tscn" id="4_xxsjw"]
 [ext_resource type="FontFile" uid="uid://bmvk2xk75ofiy" path="res://fonts/dylex_7x13b.fnt" id="5_4hg65"]
 [ext_resource type="PackedScene" uid="uid://bep3j5f4fp1fe" path="res://scenes/hold_input.tscn" id="5_a36gw"]
 [ext_resource type="Script" uid="uid://cnihj1wn04fh5" path="res://scripts/hover_container.gd" id="5_xxsjw"]
 
 [node name="PlayerContainer" type="ColorRect" unique_id=983907694]
 clip_contents = true
-offset_right = 120.0
-offset_bottom = 270.0
+offset_right = 600.0
+offset_bottom = 1000.0
 size_flags_horizontal = 3
 mouse_filter = 2
 color = Color(0.25, 0.25, 0.25, 1)
@@ -32,18 +35,119 @@ offset_transform_visual_only = false
 [node name="SnakeSprite" type="Sprite2D" parent="SnakeRoot" unique_id=1420189198]
 texture = ExtResource("2_ldo80")
 
+[node name="Separators" type="VBoxContainer" parent="SnakeRoot" unique_id=1823036316]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -71.5
+offset_right = 300.0
+offset_bottom = 71.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 190
+
+[node name="Separator0" parent="SnakeRoot/Separators" unique_id=1577707726 instance=ExtResource("4_xxsjw")]
+layout_mode = 2
+
+[node name="Separator1" parent="SnakeRoot/Separators" unique_id=1702764597 instance=ExtResource("4_xxsjw")]
+layout_mode = 2
+
+[node name="EnergyIcons" type="VBoxContainer" parent="SnakeRoot" unique_id=1708788942]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(48, 0)
+theme_override_constants/separation = 190
+
+[node name="Icon0" type="Control" parent="SnakeRoot/EnergyIcons" unique_id=202556516]
+layout_mode = 2
+script = ExtResource("4_vj58e")
+
+[node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon0" unique_id=874419550]
+scale = Vector2(0.8671214, 0.9304064)
+texture = ExtResource("4_27vi1")
+
+[node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon0" unique_id=137010631]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_right = 7.0
+offset_bottom = 13.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, 1.054921)
+theme_override_fonts/font = ExtResource("5_4hg65")
+text = "5"
+vertical_alignment = 1
+
+[node name="Icon1" type="Control" parent="SnakeRoot/EnergyIcons" unique_id=1869291126]
+layout_mode = 2
+script = ExtResource("4_vj58e")
+
+[node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon1" unique_id=1647787011]
+texture = ExtResource("4_27vi1")
+
+[node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon1" unique_id=105496498]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -6.5
+offset_right = 7.0
+offset_bottom = 6.5
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, 0)
+theme_override_fonts/font = ExtResource("5_4hg65")
+text = "10"
+vertical_alignment = 1
+
+[node name="Icon2" type="Control" parent="SnakeRoot/EnergyIcons" unique_id=942042369]
+layout_mode = 2
+script = ExtResource("4_vj58e")
+
+[node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon2" unique_id=2121995620]
+texture = ExtResource("4_27vi1")
+
+[node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon2" unique_id=1348231229]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -6.5
+offset_right = 7.0
+offset_bottom = 6.5
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(6, 0)
+theme_override_fonts/font = ExtResource("5_4hg65")
+text = "15"
+vertical_alignment = 1
+
 [node name="HandleRoot" type="HBoxContainer" parent="SnakeRoot" unique_id=1116662725]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.5
 offset_left = -32.0
-offset_top = -128.0
+offset_top = -216.0
 offset_right = 32.0
+offset_bottom = 216.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 offset_transform_position_ratio = Vector2(0, -2)
 theme_override_constants/separation = 0
 
@@ -57,6 +161,18 @@ layout_mode = 2
 [node name="Handle1" parent="SnakeRoot/HandleRoot/LeftHandles" unique_id=1967130074 instance=ExtResource("3_a36gw")]
 layout_mode = 2
 
+[node name="Handle2" parent="SnakeRoot/HandleRoot/LeftHandles" unique_id=1528915237 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle3" parent="SnakeRoot/HandleRoot/LeftHandles" unique_id=351489432 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle4" parent="SnakeRoot/HandleRoot/LeftHandles" unique_id=1434675876 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle5" parent="SnakeRoot/HandleRoot/LeftHandles" unique_id=1037827318 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
 [node name="RightHandles" type="VBoxContainer" parent="SnakeRoot/HandleRoot" unique_id=2125205538]
 layout_mode = 2
 theme_override_constants/separation = 64
@@ -65,6 +181,18 @@ theme_override_constants/separation = 64
 layout_mode = 2
 
 [node name="Handle1" parent="SnakeRoot/HandleRoot/RightHandles" unique_id=1740642573 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle2" parent="SnakeRoot/HandleRoot/RightHandles" unique_id=1686307366 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle3" parent="SnakeRoot/HandleRoot/RightHandles" unique_id=594289659 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle4" parent="SnakeRoot/HandleRoot/RightHandles" unique_id=1556788863 instance=ExtResource("3_a36gw")]
+layout_mode = 2
+
+[node name="Handle5" parent="SnakeRoot/HandleRoot/RightHandles" unique_id=30694661 instance=ExtResource("3_a36gw")]
 layout_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=317161266]

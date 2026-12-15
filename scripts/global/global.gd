@@ -66,3 +66,26 @@ class AttachmentItem:
 	var id: int
 
 var player_items: Dictionary[int, Array]
+
+# texture loading
+var circle_textures: Dictionary[int, Texture2D]
+var circle_outline_textures: Dictionary[int, Texture2D]
+
+func _ready() -> void:
+	const PATH: String = "graphics/dynamic/"
+	var dir = DirAccess.open(PATH)
+	dir.list_dir_begin()
+	
+	var file_name = dir.get_next()
+	while file_name != "":
+		if file_name.split(".")[-1] != "png":
+			file_name = dir.get_next()
+			continue
+		
+		var key := int(file_name.split("_")[-1].split(".")[0])
+		if file_name.contains("outline"):
+			circle_outline_textures[key] = load(PATH + file_name)
+		else:
+			circle_textures[key] = load(PATH + file_name)
+		
+		file_name = dir.get_next()
