@@ -10,6 +10,9 @@ func custom_process(_delta: float) -> void:
 	pass
 
 func _on_cooldown_timer_timeout() -> void:
+	if not is_active:
+		return
+	
 	var projectile := FireProjectile.instantiate()
 	
 	projectile.global_position = global_position + Vector2(4, 0).rotated(global_rotation)

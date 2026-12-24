@@ -74,7 +74,7 @@ layout_mode = 2
 script = ExtResource("4_vj58e")
 
 [node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon0" unique_id=874419550]
-scale = Vector2(0.8671214, 0.9304064)
+scale = Vector2(0.8604366, 1.0549734)
 texture = ExtResource("4_27vi1")
 
 [node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon0" unique_id=137010631]
@@ -86,7 +86,7 @@ offset_right = 7.0
 offset_bottom = 13.0
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(6, 1.054921)
+offset_transform_position = Vector2(6, 4.318021)
 theme_override_fonts/font = ExtResource("5_4hg65")
 text = "5"
 vertical_alignment = 1
@@ -96,6 +96,7 @@ layout_mode = 2
 script = ExtResource("4_vj58e")
 
 [node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon1" unique_id=1647787011]
+scale = Vector2(0.8604366, 1.0549734)
 texture = ExtResource("4_27vi1")
 
 [node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon1" unique_id=105496498]
@@ -103,12 +104,11 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -6.5
 offset_right = 7.0
 offset_bottom = 6.5
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(6, 0)
+offset_transform_position = Vector2(6, 4.318021)
 theme_override_fonts/font = ExtResource("5_4hg65")
 text = "10"
 vertical_alignment = 1
@@ -118,6 +118,7 @@ layout_mode = 2
 script = ExtResource("4_vj58e")
 
 [node name="Sprite2D" type="Sprite2D" parent="SnakeRoot/EnergyIcons/Icon2" unique_id=2121995620]
+scale = Vector2(0.8604366, 1.0549734)
 texture = ExtResource("4_27vi1")
 
 [node name="Label" type="Label" parent="SnakeRoot/EnergyIcons/Icon2" unique_id=1348231229]
@@ -125,12 +126,11 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -6.5
 offset_right = 7.0
 offset_bottom = 6.5
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(6, 0)
+offset_transform_position = Vector2(6, 4.318021)
 theme_override_fonts/font = ExtResource("5_4hg65")
 text = "15"
 vertical_alignment = 1
@@ -212,6 +212,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+offset_transform_visual_only = false
 alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1331622790]

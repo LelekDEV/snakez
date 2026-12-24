@@ -13,8 +13,8 @@ var dir_angle: float = 0
 var turn_speed: float = 3.5
 var speed: float = 65
 
-var length: int = 100
-const MAX_LENGTH: int = 400
+var length: int = 80
+const MAX_LENGTH: int = 200
 
 var max_health: float = 100
 var health: float
@@ -40,42 +40,16 @@ var textures: Dictionary[StringName, Texture2D] = {
 
 var tongue_anim: Array[float] = [0, 0]
 
+const HANDLE_PLACEMENT: Array[int] = [
+	20, 40, 60, 80, 100, 120
+]
+
 func _ready() -> void:
-	#input_mode = Global.player_input_modes[id]
-	
 	for i in range(MAX_LENGTH):
 		var segment := CollisionSegment.instantiate()
 		segment.disabled = i > length
 		collision_segments.append(segment)
 		collider.add_child(segment)
-	
-	'''var placement: int = int(randf_range(1, 3) * 20)
-	while placement < 100:
-		var roll: int = randi_range(0, 3)
-		var attachment: Attachment
-		
-		match roll:
-			0:
-				attachment = AttachmentTurret.instantiate()
-			1:
-				attachment = AttachmentSaw.instantiate()
-			2:
-				attachment = AttachmentLaser.instantiate()
-				attachment.snake_collider = collider
-			3:
-				attachment = AttachmentField.instantiate()
-		
-		attachment.snake = self
-		attachment.placement = placement
-		attachment.is_left_side = randf_range(0, 1)
-		attachment_root.add_child(attachment)
-		
-		placement += int(randf_range(1, 3) * 20)'''
-	
-	'''var attachment := AttachmentField.instantiate()
-	attachment.snake = self
-	attachment.placement = 40
-	attachment_root.add_child(attachment)'''
 	
 	health = max_health
 
@@ -101,8 +75,8 @@ func setup() -> void:
 				attachment = AttachmentField.instantiate()
 		
 		attachment.snake = self
-		attachment.placement = (item.handle % 2 + 1) * 20
-		attachment.is_left_side = item.handle < 2
+		attachment.placement = HANDLE_PLACEMENT[item.handle % 6]
+		attachment.is_left_side = item.handle < 6
 		
 		if item.id == 1:
 			call_deferred("saw_attachment_init", attachment)

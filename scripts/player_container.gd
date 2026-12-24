@@ -126,6 +126,8 @@ func update_points_label() -> void:
 	labels.points.text = "Points:\n%s" % Global.points[player_id]
 
 # TODO: find a nice and intuitive way for mouse input ui
+# so it's already nice but I have to do sth with the `keyboard` input
+# either remove it or separate properly
 func toggle_ready() -> void:
 	is_ready = not is_ready
 	
@@ -196,32 +198,6 @@ func joy_process(delta: float) -> void:
 	# place / remove attachment
 	if Global.is_joy_button_just_pressed(id, JOY_BUTTON_A):
 		use_item_on_handle(items)
-		# TODO: remove comment if works on controller
-		'''for item in Global.player_items[id]:
-			if item.handle == selected_handle:
-				if not items:
-					selected_item = 0
-				
-				item.handle = -1
-				
-				var display_item := DisplayItem.instantiate()
-				display_item.item = item
-				item_container.add_child(display_item)
-				
-				update_items()
-				update_handles()
-				
-				return
-		
-		if not items:
-			return
-		
-		item_container.get_child(selected_item).queue_free()
-		items[selected_item].handle = selected_handle
-		if selected_item >= items.size() - 1: selected_item = items.size() - 2
-		
-		update_items()
-		update_handles()'''
 
 func update_items() -> void:
 	var i: int = 0

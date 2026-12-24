@@ -17,6 +17,9 @@ func custom_process(delta: float) -> void:
 	queue_redraw()
 
 func _on_cooldown_timer_timeout() -> void:
+	if not is_active:
+		return
+	
 	for area in hurt_area.get_overlapping_areas():
 		if not area.get_parent() is Snake:
 			continue

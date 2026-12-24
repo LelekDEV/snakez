@@ -22,6 +22,9 @@ func custom_process(_delta: float) -> void:
 	pass
 
 func _on_cooldown_timer_timeout() -> void:
+	if not is_active:
+		return
+	
 	var hits: Array[int] = [0, 0, 0, 0]
 	var snake_refs: Array[Snake] = [null, null, null, null]
 	var dist: float = 0
