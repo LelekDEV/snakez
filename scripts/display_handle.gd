@@ -1,6 +1,12 @@
 extends Control
 class_name DisplayHandle
 
+@onready var attachment_sprite: Sprite2D = $AttachmentSprite
+
+func _ready() -> void:
+	if get_parent().is_in_group("flip"):
+		attachment_sprite.flip_h = true
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse_click") and is_mouse_on:
 		clicked.emit()

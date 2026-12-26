@@ -11,8 +11,14 @@ var segments: Array[CollisionShape2D]
 var immunity_timers: Array[Timer] = []
 
 func _ready() -> void:
-	for i in range(20):
+	for i in range(4):
 		var segment := preload("res://scenes/attachments/attachment_saw_segment.tscn").instantiate()
+		
+		if i == 0:
+			segment.get_node("Sprite2D").frame = 2 if is_left_side else 0
+		elif i == 3:
+			segment.get_node("Sprite2D").frame = 0 if is_left_side else 2
+		
 		segments.append(segment)
 		hurt_area.add_child(segment)
 	
@@ -29,7 +35,7 @@ func custom_process(_delta: float) -> void:
 			continue
 		
 		var angle: float = snake.segment_angle[placement + i] + (PI if is_left_side else 0.0)
-		segment.global_position = snake.segment_pos[placement + i] + Vector2(0, 5).rotated(angle)
+		segment.global_position = snake.segment_pos[placement + i * 5] + Vector2(0, 5).rotated(angle)
 		segment.global_rotation = angle
 		
 		i += 1

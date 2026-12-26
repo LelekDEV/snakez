@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://du85ot3k7kp53"]
 
 [ext_resource type="Script" uid="uid://b4mf6dd3fbjrm" path="res://scripts/attachment_field.gd" id="1_0sqix"]
-[ext_resource type="Texture2D" uid="uid://c41scdqo6u0v0" path="res://graphics/attachments.png" id="2_17ran"]
+[ext_resource type="Texture2D" uid="uid://drw7hj307f3rp" path="res://graphics/items.png" id="2_fimer"]
 [ext_resource type="PackedScene" uid="uid://baj6qpgf7jwf" path="res://scenes/outline_sprite.tscn" id="3_fimer"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
@@ -13,7 +13,9 @@ script = ExtResource("1_0sqix")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1746174370]
 z_index = 2
-texture = ExtResource("2_17ran")
+position = Vector2(0, 3)
+rotation = 3.1415927
+texture = ExtResource("2_fimer")
 hframes = 4
 frame = 3
 

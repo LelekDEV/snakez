@@ -18,8 +18,9 @@ centered = false
 offset = Vector2(0.5, 0.5)
 
 [node name="AttachmentSprite" type="Sprite2D" parent="." unique_id=962866718]
+position = Vector2(16, 16)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_b8o0j")
-centered = false
 hframes = 4
 
 [node name="SelectOutlineDraw" parent="." unique_id=1346874448 instance=ExtResource("3_oyl2k")]

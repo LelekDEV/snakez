@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://5y8oosiyjtt1"]
 
 [ext_resource type="Script" uid="uid://cyicglbilshu3" path="res://scripts/attachment_turret.gd" id="1_y726x"]
-[ext_resource type="Texture2D" uid="uid://c41scdqo6u0v0" path="res://graphics/attachments.png" id="2_wn4rk"]
+[ext_resource type="Texture2D" uid="uid://drw7hj307f3rp" path="res://graphics/items.png" id="2_7oxkd"]
 [ext_resource type="PackedScene" uid="uid://baj6qpgf7jwf" path="res://scenes/outline_sprite.tscn" id="3_7oxkd"]
 
 [node name="AttachmentTurret" type="Node2D" unique_id=1874237022]
 script = ExtResource("1_y726x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1361998232]
-texture = ExtResource("2_wn4rk")
+position = Vector2(0, 5)
+rotation = 1.5707964
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_7oxkd")
 hframes = 4
 
 [node name="OutlineSprite" parent="." unique_id=870708855 node_paths=PackedStringArray("ref_sprite") instance=ExtResource("3_7oxkd")]

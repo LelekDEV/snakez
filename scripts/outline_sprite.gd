@@ -9,6 +9,8 @@ func _ready() -> void:
 func sync_init() -> void:
 	texture = ref_sprite.texture
 	
+	scale = ref_sprite.scale
+	
 	hframes = ref_sprite.hframes
 	vframes = ref_sprite.vframes
 
