@@ -6,7 +6,7 @@ const MAX_PLAYERS: int = 4
 const PLAYER_COLORS: Array[Color] = [
 	Color("#D92B2B"),
 	Color("#1E60D5"),
-	Color("#F2B705"),
+	Color("#e59203"),
 	Color("#7B3FE4")
 ]
 
@@ -67,9 +67,15 @@ class AttachmentItem:
 
 var player_items: Dictionary[int, Array]
 
+# on a side note...
+# TODO: make the game consistent across any framerate (snake length is broken)
+func fixed_lerp(from: Variant, to: Variant, weight: Variant) -> Variant:
+	return lerp(from, to, 1 - exp(60 * log(1 - weight) * get_physics_process_delta_time()))
+
 # texture loading
 var circle_textures: Dictionary[int, Texture2D]
 var circle_outline_textures: Dictionary[int, Texture2D]
+var circle_white_textures: Dictionary[int, Texture2D]
 
 func _ready() -> void:
 	const PATH: String = "graphics/dynamic/"
@@ -85,6 +91,8 @@ func _ready() -> void:
 		var key := int(file_name.split("_")[-1].split(".")[0])
 		if file_name.contains("outline"):
 			circle_outline_textures[key] = load(PATH + file_name)
+		elif file_name.contains("white"):
+			circle_white_textures[key] = load(PATH + file_name)
 		else:
 			circle_textures[key] = load(PATH + file_name)
 		

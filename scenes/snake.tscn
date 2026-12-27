@@ -14,5 +14,10 @@ script = ExtResource("1_cvoae")
 
 [node name="AttachmentRoot" type="Node" parent="." unique_id=1717345987]
 
+[node name="HitTimer" type="Timer" parent="." unique_id=842703039]
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
 [connection signal="body_entered" from="Collider" to="." method="_on_collider_body_entered"]
 [connection signal="area_entered" from="CupcakeCollect" to="." method="_on_cupcake_collect_area_entered"]

@@ -20,6 +20,8 @@ var max_health: float = 100
 var health: float
 @export var healthbar: Healthbar
 
+@onready var hit_timer: Timer = $HitTimer
+
 var player_id: int
 @export var input_mode: Global.InputMode
 
@@ -89,7 +91,7 @@ func saw_attachment_init(attachment: AttachmentSaw) -> void:
 	for segment in attachment.segments:
 		segment.get_node("OutlineSprite").set_color(Global.PLAYER_COLORS[player_id])
 
-func get_circle_radius(i: int):
+func get_circle_radius(i: int) -> int:
 	var t := float(i) / float(max(length - 1, 1))
 	
 	const SEG_A: float = 0.1
@@ -129,18 +131,22 @@ func _draw() -> void:
 		draw_texture(Global.circle_outline_textures[radius], pos - global_position - Vector2(radius + 1, radius + 1), Global.PLAYER_COLORS[player_id])
 		i += 1
 	
-	draw_line(tounge_start, tounge_point_a, Color.ORANGE_RED, 2)
-	draw_line(tounge_point_a, tounge_point_b, Color.ORANGE_RED, 1)
+	draw_line(tounge_start, tounge_point_a, Color.ORANGE_RED if hit_timer.is_stopped() else Color.WHITE, 2)
+	draw_line(tounge_point_a, tounge_point_b, Color.ORANGE_RED if hit_timer.is_stopped() else Color.WHITE, 1)
 	
 	i = 0
 	for pos in segment_pos:
 		var radius: int = get_circle_radius(i)
-		draw_texture(Global.circle_textures[radius], pos - global_position - Vector2(radius, radius))
+		draw_texture(
+			Global.circle_textures[radius] if hit_timer.is_stopped() else Global.circle_white_textures[radius], 
+			pos - global_position - Vector2(radius, radius)
+		)
 		i += 1
 	
-	draw_set_transform(Vector2.ZERO, dir_angle + PI / 2)
-	draw_texture(textures.eyes, -Vector2(6, 6))
-	draw_set_transform(Vector2.ZERO, 0)
+	if hit_timer.is_stopped():
+		draw_set_transform(Vector2.ZERO, dir_angle + PI / 2)
+		draw_texture(textures.eyes, -Vector2(6, 6))
+		draw_set_transform(Vector2.ZERO, 0)
 
 func _physics_process(delta: float) -> void:
 	if input_mode == Global.InputMode.KEYS:
@@ -198,7 +204,9 @@ func take_damage(amount: float) -> void:
 	health -= amount
 	
 	if healthbar:
-		healthbar.update_state(max_health, health)
+		healthbar.update_state(max_health, health, 1)
+	
+	hit_timer.start()
 	
 	if health <= 0:
 		if not Global.round_ranking.has(player_id):
