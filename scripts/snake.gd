@@ -13,6 +13,9 @@ var dir_angle: float = 0
 var turn_speed: float = 3.5
 var speed: float = 65
 
+# not the actual snake direction but the bound placement
+var slide_mode := Vector2i.ZERO
+
 var length: int = 80
 const MAX_LENGTH: int = 200
 
@@ -181,7 +184,83 @@ func _physics_process(delta: float) -> void:
 			var input: float = sign(dot)
 			dir_angle += input * turn_speed * delta
 	
-	global_position += Vector2.RIGHT.rotated(dir_angle) * speed * delta
+	var move_vector := Vector2.RIGHT.rotated(dir_angle)
+	
+	if slide_mode == Vector2i.ZERO:
+		if   global_position.x > 233:  slide_mode = Vector2i.RIGHT
+		elif global_position.x < -233: slide_mode = Vector2i.LEFT
+		if   global_position.y > 128:  slide_mode = Vector2i.DOWN
+		elif global_position.y < -128: slide_mode = Vector2i.UP
+	
+	if slide_mode == Vector2i.RIGHT:
+		if global_position.y > 128:
+			slide_mode = Vector2i.DOWN
+			move_vector = Vector2.LEFT
+			dir_angle = PI
+		elif global_position.y < -128:
+			slide_mode = Vector2i.UP
+			move_vector = Vector2.LEFT
+			dir_angle = PI
+		else:
+			if global_position.x > 233:
+				move_vector.x = min(move_vector.x, 0)
+				move_vector = move_vector.normalized()
+				dir_angle = -PI / 2 if move_vector.y < 0 else PI / 2
+			else:
+				slide_mode = Vector2i.ZERO
+	
+	if slide_mode == Vector2i.LEFT:
+		if global_position.y > 128:
+			slide_mode = Vector2i.DOWN
+			move_vector = Vector2.RIGHT
+			dir_angle = 0
+		elif global_position.y < -128:
+			slide_mode = Vector2i.UP
+			move_vector = Vector2.RIGHT
+			dir_angle = 0
+		else:
+			if global_position.x < -233:
+				move_vector.x = max(move_vector.x, 0)
+				move_vector = move_vector.normalized()
+				dir_angle = -PI / 2 if move_vector.y < 0 else PI / 2
+			else:
+				slide_mode = Vector2i.ZERO
+	
+	if slide_mode == Vector2i.DOWN:
+		if global_position.x > 233:
+			slide_mode = Vector2i.RIGHT
+			move_vector = Vector2.UP
+			dir_angle = -PI / 2
+		elif global_position.x < -233:
+			slide_mode = Vector2i.LEFT
+			move_vector = Vector2.UP
+			dir_angle = -PI / 2
+		else:
+			if global_position.y > 128:
+				move_vector.y = min(move_vector.y, 0)
+				move_vector = move_vector.normalized()
+				dir_angle = PI if move_vector.x < 0 else 0.0
+			else:
+				slide_mode = Vector2i.ZERO
+	
+	if slide_mode == Vector2i.UP:
+		if global_position.x > 233:
+			slide_mode = Vector2i.RIGHT
+			move_vector = Vector2.DOWN
+			dir_angle = PI / 2
+		elif global_position.x < -233:
+			slide_mode = Vector2i.LEFT
+			move_vector = Vector2.DOWN
+			dir_angle = PI / 2
+		else:
+			if global_position.y < -128:
+				move_vector.y = max(move_vector.y, 0)
+				move_vector = move_vector.normalized()
+				dir_angle = PI if move_vector.x < 0 else 0.0
+			else:
+				slide_mode = Vector2i.ZERO
+	
+	global_position += move_vector * speed * delta
 	
 	segment_pos.push_front(global_position)
 	segment_angle.push_front(dir_angle)
