@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://baj6qpgf7jwf"]
 
 [ext_resource type="Script" uid="uid://iwjo7a4t0vea" path="res://scripts/outline_sprite.gd" id="1_56bo7"]
-[ext_resource type="Shader" uid="uid://mtxkotn7w5c2" path="res://shaders/outline_.gdshader" id="1_agyw5"]
+[ext_resource type="Shader" uid="uid://mtxkotn7w5c2" path="res://shaders/outline.gdshader" id="1_agyw5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wn4rk"]
+resource_local_to_scene = true
 shader = ExtResource("1_agyw5")
 shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/is_visible = true

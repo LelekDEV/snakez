@@ -28,6 +28,15 @@ var selected_handle: int = 0
 
 var is_ready: bool = false
 
+const ITEM_ENERGY: Array[int] = [4, 3, 3, 4]
+const MAX_ENERGY: Array[int] = [5, 10, 15]
+var used_energy: Array[int] = [0, 0, 0]
+@onready var energy_icons: Array[EnergyIcon] = [
+	$SnakeRoot/EnergyIcons/Icon0,
+	$SnakeRoot/EnergyIcons/Icon1,
+	$SnakeRoot/EnergyIcons/Icon2
+]
+
 signal became_ready
 
 func _ready() -> void:
@@ -69,7 +78,16 @@ func buy_crate() -> void:
 
 func add_random_item() -> void:
 	var item := Global.AttachmentItem.new()
+	
 	item.id = randi_range(0, 3)
+	item.base_energy = ITEM_ENERGY[item.id]
+	
+	var roll: float = randf_range(0, 100)
+	var discounted: int = item.base_energy
+	if roll < 5: discounted -= 2
+	elif roll < 15: discounted -= 1
+	item.discount_energy = discounted
+	
 	Global.player_items[id].append(item)
 	
 	var display_item := DisplayItem.instantiate()
@@ -83,6 +101,11 @@ func add_random_item() -> void:
 func use_item_on_handle(items: Array[Global.AttachmentItem]) -> void:
 	for item in Global.player_items[id]:
 		if item.handle == selected_handle:
+			# free energy
+			var section_id := int((selected_handle % 6) / 2.0)
+			used_energy[section_id] -= item.discount_energy
+			energy_icons[section_id].label.text = "%s/%s" % [used_energy[section_id], MAX_ENERGY[section_id]]
+			
 			if not items:
 				selected_item = 0
 			
@@ -103,6 +126,16 @@ func use_item_on_handle(items: Array[Global.AttachmentItem]) -> void:
 	
 	if not items:
 		return
+	
+	# use energy
+	var section_id := int((selected_handle % 6) / 2.0)
+	
+	if used_energy[section_id] + items[selected_item].discount_energy > MAX_ENERGY[section_id]:
+		energy_icons[section_id].shake_val = 1
+		return
+	
+	used_energy[section_id] += items[selected_item].discount_energy
+	energy_icons[section_id].label.text = "%s/%s" % [used_energy[section_id], MAX_ENERGY[section_id]]
 	
 	item_container.get_child(selected_item).queue_free()
 	items[selected_item].handle = selected_handle
@@ -187,12 +220,12 @@ func joy_process(delta: float) -> void:
 	
 	# handle next
 	if Global.is_joy_trigger_just_pressed(id, true):
-		selected_handle = (selected_handle + 1) % 4
+		selected_handle = (selected_handle + 1) % 12
 		update_handles()
 	
 	# handle prev
 	if Global.is_joy_trigger_just_pressed(id, false):
-		selected_handle = selected_handle - 1 + 4 * int(selected_handle == 0)
+		selected_handle = selected_handle - 1 + 12 * int(selected_handle == 0)
 		update_handles()
 	
 	# place / remove attachment
@@ -201,11 +234,12 @@ func joy_process(delta: float) -> void:
 
 func update_items() -> void:
 	var i: int = 0
-	for item in item_container.get_children():
+	for item: DisplayItem in item_container.get_children():
 		if item.is_queued_for_deletion():
 			continue
 		
-		item.get_node("SelectOutlineDraw").is_on = i == selected_item
+		item.select_outline_draw.is_on = i == selected_item
+		item.update_energy_labels(item.item.base_energy, item.item.discount_energy)
 		i += 1
 
 func update_handles() -> void:

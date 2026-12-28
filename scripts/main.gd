@@ -11,6 +11,14 @@ func _ready() -> void:
 	
 	game.set_deferred("process_mode", PROCESS_MODE_DISABLED)
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("restart"):
+		Global.points.clear()
+		Global.player_input_modes.clear()
+		Global.player_items.clear()
+		
+		get_tree().reload_current_scene()
+
 func start_game() -> void:
 	gear_select.visible = false
 	gear_select.process_mode = PROCESS_MODE_DISABLED

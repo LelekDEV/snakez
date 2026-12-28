@@ -64,6 +64,9 @@ func is_joy_trigger_just_pressed(device: int, is_right: bool) -> bool:
 class AttachmentItem:
 	var handle: int = -1
 	var id: int
+	
+	var base_energy: int
+	var discount_energy: int
 
 var player_items: Dictionary[int, Array]
 
