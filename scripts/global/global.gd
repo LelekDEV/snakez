@@ -13,6 +13,10 @@ const PLAYER_COLORS: Array[Color] = [
 var points: Array[int] = []
 var round_ranking: Array[InputMode] = []
 
+var round_now: int = 1
+var round_total: int = 3
+var is_round_on: bool = false
+
 const JOY_TRIGGER_TRESHOLD: float = 0.1
 
 enum InputMode {JOY1, JOY2, JOY3, JOY4, KEYS, MOUSE, DUMMY}

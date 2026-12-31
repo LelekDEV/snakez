@@ -3,7 +3,7 @@ extends Node2D
 @onready var player_containers: Array[PlayerContainer]
 
 func _ready() -> void:
-	SignalBus.end_game.connect(game_ended)
+	SignalBus.end_round.connect(game_ended)
 	
 	for player_container: PlayerContainer in $MainContainer.get_children():
 		player_container.became_ready.connect(check_ready)
@@ -72,4 +72,4 @@ func check_ready() -> void:
 		if not player_container.is_ready:
 			return
 	
-	SignalBus.start_game.emit()
+	SignalBus.start_round.emit()

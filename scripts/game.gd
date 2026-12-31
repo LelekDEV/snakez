@@ -69,4 +69,4 @@ func on_snake_death() -> void:
 			
 			Global.round_ranking.append(snake.player_id)
 		
-		SignalBus.end_game.emit()
+		SignalBus.end_round.emit()

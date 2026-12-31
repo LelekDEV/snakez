@@ -16,7 +16,8 @@ var order: int
 }
 @onready var labels: Dictionary[StringName, Label] = {
 	"ready": $MarginContainer/RightContainer/ReadyContainer/Label,
-	"points": $MarginContainer/PointsContainer/Label
+	"points": $MarginContainer/PointsContainer/Label,
+	"round": $SnakeRoot/RoundLabel
 }
 @onready var containers: Dictionary[StringName, HoverContainer] = {
 	"ready": $MarginContainer/RightContainer/ReadyContainer,
@@ -47,6 +48,45 @@ func _ready() -> void:
 	
 	hold_inputs.ready.filled.connect(toggle_ready)
 	hold_inputs.crate.filled.connect(buy_crate)
+	
+	SignalBus.update_round.connect(func():
+		labels.round.text = "Round %s/%s" % [Global.round_now, Global.round_total]
+	)
+	
+	SignalBus.end_game.connect(func():
+		if not visible:
+			return
+		
+		snake_root.offset_transform_position.y = 270
+		containers.ready.visible = false
+		containers.crate.visible = false
+		
+		var points_sorted = Global.points.duplicate()
+		points_sorted.sort()
+		points_sorted.reverse()
+		
+		var this_p: int = Global.points[player_id]
+		
+		var place: int = 1
+		var last_p: int = -1
+		
+		for p in points_sorted:
+			if p == this_p:
+				break
+			
+			if p == last_p:
+				continue
+			
+			last_p = p
+			place += 1
+		
+		var text: String = "#%s Place" % [place]
+		
+		if Global.points.count(this_p) >= 2:
+			text += " (tied)"
+		
+		labels.round.text = text
+	)
 
 func setup(new_id: Global.InputMode) -> void:
 	id = new_id

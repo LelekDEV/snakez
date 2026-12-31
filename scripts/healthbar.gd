@@ -13,7 +13,7 @@ var origin_pos: Vector2
 @export var player_id: int
 
 func _ready() -> void:
-	SignalBus.start_game.connect(update_state.bind(100, 100, 0))
+	SignalBus.start_round.connect(update_state.bind(100, 100, 0))
 	origin_pos = Vector2(global_position)
 
 func _draw() -> void:
