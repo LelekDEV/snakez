@@ -3,6 +3,8 @@ class_name CupcakeSpawner
 
 @onready var Cupcake: PackedScene = preload("res://scenes/cupcake.tscn")
 
+@export var light_rect: ColorRect
+
 var snakes: Array[Snake]
 var valid_points: Array[Vector2i]
 var SPAWN_MARGIN: int = 30
@@ -21,15 +23,31 @@ func spawn_cupcake() -> void:
 			var is_valid: bool = true
 			
 			for snake in snakes:
-				if snake and snake.global_position.distance_squared_to(pos) < 6400:
+				var seg_idx: int = 0
+				
+				while seg_idx < snake.segment_pos.size():
+					if snake and snake.segment_pos[seg_idx].distance_squared_to(pos) < 6400:
+						is_valid = false
+						break
+					
+					seg_idx += 20
+				
+				if not is_valid: break
+				
+				if snake and snake.segment_pos[-1].distance_squared_to(pos) < 6400:
 					is_valid = false
 					break
 			
 			if is_valid:
 				valid_points.append(pos)
 	
+	if not valid_points:
+		return
+	
 	var cupcake: Area2D = Cupcake.instantiate()
 	cupcake.global_position = valid_points.pick_random()
 	call_deferred("add_child", cupcake)
+	
+	light_rect.material.set_shader_parameter("light_position", cupcake.global_position / Vector2(480, 270) + Vector2(0.5, 0.5))
 	
 	#queue_redraw()

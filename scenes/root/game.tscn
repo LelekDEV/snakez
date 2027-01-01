@@ -1,18 +1,48 @@
 [gd_scene format=3 uid="uid://bm0rkultgyjla"]
 
 [ext_resource type="Script" uid="uid://dwlslkcy54fu0" path="res://scripts/game.gd" id="1_o8yes"]
+[ext_resource type="Shader" uid="uid://85ahfvlsajbv" path="res://shaders/light.gdshader" id="2_bq78c"]
 [ext_resource type="Script" uid="uid://c7a3sceqen62p" path="res://scripts/cupcake_spawner.gd" id="2_o8yes"]
 [ext_resource type="PackedScene" uid="uid://by1bi462ulpmp" path="res://scenes/cupcake.tscn" id="3_bq78c"]
 [ext_resource type="PackedScene" uid="uid://cfrr2o67lkjo1" path="res://scenes/healthbar.tscn" id="4_1qygq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8yes"]
+shader = ExtResource("2_bq78c")
+shader_parameter/light_position = Vector2(0.5, 0.5)
+shader_parameter/radius = 30.0
+shader_parameter/light_color = Color(1, 0.5802685, 0.22091639, 1)
+shader_parameter/ambient_color = Color(0.40018785, 0.40018785, 0.40018785, 0)
+shader_parameter/energy = 0.499999988824
+shader_parameter/bands = 3
+shader_parameter/dither = true
+shader_parameter/pixel_size = 1.0
+shader_parameter/falloff = 2.0
+shader_parameter/flicker = true
+shader_parameter/flicker_amount = 0.12
+shader_parameter/flicker_speed = 1.0000000149012
+shader_parameter/core_glow = 0.0
+shader_parameter/canvas_size = Vector2(480, 270)
 
 [node name="Game" type="Node2D" unique_id=1541270371 node_paths=PackedStringArray("healthbars")]
 script = ExtResource("1_o8yes")
 healthbars = [NodePath("UI/Healthbar0"), NodePath("UI/Healthbar1"), NodePath("UI/Healthbar2"), NodePath("UI/Healthbar3")]
 
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=57200888]
+z_index = -2
+copy_mode = 2
+
+[node name="LightRect" type="ColorRect" parent="BackBufferCopy" unique_id=1601041921]
+material = SubResource("ShaderMaterial_o8yes")
+offset_left = -240.0
+offset_top = -135.0
+offset_right = 240.0
+offset_bottom = 135.0
+
 [node name="ProjectileRoot" type="Node2D" parent="." unique_id=543103674 groups=["projectile_root"]]
 
-[node name="CupcakeRoot" type="Node2D" parent="." unique_id=531168794 groups=["cupcake_spawner"]]
+[node name="CupcakeRoot" type="Node2D" parent="." unique_id=531168794 node_paths=PackedStringArray("light_rect") groups=["cupcake_spawner"]]
 script = ExtResource("2_o8yes")
+light_rect = NodePath("../BackBufferCopy/LightRect")
 
 [node name="Cupcake" parent="CupcakeRoot" unique_id=1464878592 instance=ExtResource("3_bq78c")]
 
